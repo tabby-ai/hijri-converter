@@ -37,4 +37,12 @@ describe('calendar converting', () => {
       expect([hijri.year, hijri.month, hijri.day]).toEqual(hijriDate);
     });
   }
+
+  test('throws on invalid Gregorian calendar dates and NaN values', () => {
+    expect(() => gregorianToHijri({ year: 2024, month: 2, day: 31 })).toThrow();
+    expect(() => gregorianToHijri({ year: 2023, month: 2, day: 29 })).toThrow();
+    expect(() => gregorianToHijri({ year: 2024, month: 4, day: 31 })).toThrow();
+    expect(() => gregorianToHijri({ year: 2024, month: 13, day: 1 })).toThrow();
+    expect(() => gregorianToHijri({ year: NaN, month: 1, day: 1 })).toThrow();
+  });
 });
